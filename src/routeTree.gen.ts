@@ -19,6 +19,7 @@ import { Route as AuthenticatedDocumentsRouteImport } from './routes/_authentica
 import { Route as AuthenticatedLoanOfficerRouteImport } from './routes/_authenticated/loan-officer'
 import { Route as AuthenticatedMdRouteImport } from './routes/_authenticated/md'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
+import { Route as ApiKeepAliveRouteImport } from './routes/api/keep-alive'
 import { Route as AuthenticatedBranchOfficerIndexRouteImport } from './routes/_authenticated/branch-officer/index'
 import { Route as AuthenticatedBranchOfficerApplicationIdRouteImport } from './routes/_authenticated/branch-officer/$applicationId'
 import { Route as AuthenticatedBranchOfficerLoanRouteImport } from './routes/_authenticated/branch-officer/loan'
@@ -91,6 +92,11 @@ const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
   getParentRoute: () => AuthenticatedRoute,
+} as any)
+const ApiKeepAliveRoute = ApiKeepAliveRouteImport.update({
+  id: '/api/keep-alive',
+  path: '/api/keep-alive',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedBranchOfficerIndexRoute =
   AuthenticatedBranchOfficerIndexRouteImport.update({
@@ -221,6 +227,7 @@ export interface FileRoutesByFullPath {
   '/loan-officer': typeof AuthenticatedLoanOfficerRouteWithChildren
   '/md': typeof AuthenticatedMdRouteWithChildren
   '/settings': typeof AuthenticatedSettingsRoute
+  '/api/keep-alive': typeof ApiKeepAliveRoute
   '/branch-officer/$applicationId': typeof AuthenticatedBranchOfficerApplicationIdRoute
   '/branch-officer/loan': typeof AuthenticatedBranchOfficerLoanRoute
   '/credit-officer/$applicationId': typeof AuthenticatedCreditOfficerApplicationIdRoute
@@ -247,6 +254,7 @@ export interface FileRoutesByTo {
   '/coming-soon': typeof AuthenticatedComingSoonRoute
   '/documents': typeof AuthenticatedDocumentsRoute
   '/settings': typeof AuthenticatedSettingsRoute
+  '/api/keep-alive': typeof ApiKeepAliveRoute
   '/': typeof AuthenticatedIndexRoute
   '/branch-officer/$applicationId': typeof AuthenticatedBranchOfficerApplicationIdRoute
   '/branch-officer/loan': typeof AuthenticatedBranchOfficerLoanRoute
@@ -280,6 +288,7 @@ export interface FileRoutesById {
   '/_authenticated/loan-officer': typeof AuthenticatedLoanOfficerRouteWithChildren
   '/_authenticated/md': typeof AuthenticatedMdRouteWithChildren
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
+  '/api/keep-alive': typeof ApiKeepAliveRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
   '/_authenticated/branch-officer/$applicationId': typeof AuthenticatedBranchOfficerApplicationIdRoute
   '/_authenticated/branch-officer/loan': typeof AuthenticatedBranchOfficerLoanRoute
@@ -314,6 +323,7 @@ export interface FileRouteTypes {
     | '/loan-officer'
     | '/md'
     | '/settings'
+    | '/api/keep-alive'
     | '/branch-officer/$applicationId'
     | '/branch-officer/loan'
     | '/credit-officer/$applicationId'
@@ -340,6 +350,7 @@ export interface FileRouteTypes {
     | '/coming-soon'
     | '/documents'
     | '/settings'
+    | '/api/keep-alive'
     | '/'
     | '/branch-officer/$applicationId'
     | '/branch-officer/loan'
@@ -372,6 +383,7 @@ export interface FileRouteTypes {
     | '/_authenticated/loan-officer'
     | '/_authenticated/md'
     | '/_authenticated/settings'
+    | '/api/keep-alive'
     | '/_authenticated/'
     | '/_authenticated/branch-officer/$applicationId'
     | '/_authenticated/branch-officer/loan'
@@ -398,6 +410,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
   LoginRoute: typeof LoginRoute
+  ApiKeepAliveRoute: typeof ApiKeepAliveRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -471,6 +484,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/settings'
       preLoaderRoute: typeof AuthenticatedSettingsRouteImport
       parentRoute: typeof AuthenticatedRoute
+    }
+    '/api/keep-alive': {
+      id: '/api/keep-alive'
+      path: '/api/keep-alive'
+      fullPath: '/api/keep-alive'
+      preLoaderRoute: typeof ApiKeepAliveRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/branch-officer/': {
       id: '/_authenticated/branch-officer/'
@@ -740,6 +760,7 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
   LoginRoute: LoginRoute,
+  ApiKeepAliveRoute: ApiKeepAliveRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
